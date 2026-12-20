@@ -28,7 +28,7 @@ const App = () => {
 
   return (
     <div className="App">
-      {status === "success" && <UserDetails />} 
+      {status === "success" && <UserDetails data={data}/>} 
       {status === "loading" && <Loader />}
       {status === "error" && <p>Something went wrong.</p>}
     </div>
