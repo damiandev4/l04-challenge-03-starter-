@@ -10,11 +10,17 @@ const App = () => {
   useEffect(() => {
     const fetchData = async() => {
       try {
+        setStatus("loading")
         const request = await fetch("https://randomuser.me/api/")
         const {results} = await request.json();
-        setData(results[0])
+        if (request.status === 200) {
+          setData(results[0])
+          setStatus("success")
+        }
+
       }catch(e) {
-        console.log("Error", e)
+        console.log(e)
+        setSataus("error")
       }
     }
     fetchData();
@@ -22,8 +28,9 @@ const App = () => {
 
   return (
     <div className="App">
-      {console.log(data)}
-      <UserDetails />
+      {status === "success" && <UserDetails />} 
+      {status === "loading" && <Loader />}
+      {status === "error" && <p>Something went wrong.</p>}
     </div>
   );
 };
